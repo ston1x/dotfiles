@@ -9,7 +9,7 @@ endif
 set number
 set noswapfile
 set undofile
-set norelativenumber
+set relativenumber
 
 " relativenumber for NERDTree
 " let NERDTreeShowLineNumbers=1
@@ -125,7 +125,8 @@ Plug 'plasticboy/vim-markdown'
 Plug 'slim-template/vim-slim'
 
 " Themes
-Plug 'altercation/vim-colors-solarized'
+" Plug 'altercation/vim-colors-solarized' - this one is for vim, not neovim
+Plug 'lifepillar/vim-solarized8' " neovim-compatible
 Plug 'morhetz/gruvbox'
 Plug 'joshdick/onedark.vim'
 Plug 'squarefrog/tomorrow-night.vim'
@@ -144,7 +145,7 @@ Plug 'nelstrom/vim-textobj-rubyblock'
  Plug 'junegunn/goyo.vim'
  Plug 'reedes/vim-pencil'
  " Plug 'vim-latex/vim-latex'
-nnoremap <leader>, :Goyo<CR>
+nnoremap <leader>, :Goyo 100<CR>
 nnoremap <leader>u :UndotreeToggle<CR>
 
   augroup pencil
@@ -419,11 +420,12 @@ endfunction
 map <Leader>m :call ColorToggle()<CR>
 
 " Set theme
-let g:solarized_bold=1
+" let g:solarized_bold=1 " Used with vim, not neovim
 set cursorline
-" set termguicolors
-colo gruvbox
-set bg=dark
+set termguicolors
+let g:solarized_extra_hi_groups = 1
+set bg=light
+colo solarized8
 
 " Make left gutter bar not grey
 autocmd ColorScheme * highlight! link SignColumn LineNr
